@@ -2232,6 +2232,29 @@ clínica está **agora**, e a mensagem não diz o que a situação desmente. Usa
 não), pelo código da clínica, pela pessoa, pelo e-mail e pela empresa. Só o e-mail igual é dúvida, menos nos contatos que já tinham e-mail antes da
 DEC-661 e no que o Jean informou. As unidades de uma rede, com um código cada, não são a mesma.
 
+**O cadastro de quem já era contato (DEC-689):** o código da clínica que chega num número já conhecido só dá certeza com a prova de que é a mesma pessoa.
+
+```mermaid
+flowchart TD
+  A[a RXSync manda um evento com o código da clínica e o telefone] --> B{o número já era de um contato da marca?}
+  B -- não --> C[(contato novo, com o código: certeza)]
+  B -- sim --> D{o código já era dele, com prova?}
+  D -- sim --> C2[(segue como estava: certeza)]
+  D -- não --> E{"a conta foi confirmada, com o e-mail que o contato já tinha?"}
+  E -- sim --> C3[(o código entra no contato: certeza)]
+  E -- não --> F[("o código entra a confirmar; o que já valia antes continua")]
+  F --> G[o atendimento do próprio número segue igual]
+  F --> H[com outro número, é dúvida: não herda preço nem cadastro]
+  H --> I["a prova chega, ou o Jean diz que são a mesma empresa"]
+  I --> J[vira certeza]
+```
+
+| O que entra | O que sai | O que lê | O que grava |
+| --- | --- | --- | --- |
+| o evento da RXSync, com o código, o telefone e o e-mail | nada a mais: as mesmas mensagens e avisos | o contato do número, o código e o e-mail dele | em `ml.contatos`, o código, o que já tinha prova (`ref_provada`) e se o e-mail veio com o contato (`email_do_comeco`) |
+
+Mensagens do Jean: nenhuma.
+
 **A situação vale para a clínica inteira (DEC-574):** com o sim, o código, o cadastro concluído e o evento mais novo de um número valem para os
 outros. Na dúvida, ela pergunta também pelo outro número, e a mensagem que supõe que falta algo não sai se ele já está mais adiante, ou se a
 RXSync não respondeu sobre ele.

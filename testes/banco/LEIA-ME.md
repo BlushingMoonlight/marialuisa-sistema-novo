@@ -336,6 +336,7 @@ aqui, ou no computador com `PGHOST=... PGPORT=... PGUSER=postgres bash scripts/t
 | `404_pode_do_ultimo_aviso.sql` | O "pode" logo depois do aviso vale; depois de outro aviso ou de outra resposta dela, ela pergunta de novo; a ordem do Jean continua igual (DEC-665; trava 29) |
 | `405_data_nao_e_preco.sql` | A data não fica retida como preço, e o preço com barra continua (DEC-665; trava 42) |
 | `416_cache_de_uma_hora_e_manual_do_whatsapp.sql` | O cache de 1 hora ligado, e o manual das ordens pelo WhatsApp: o `projeto.md` inteiro, só as seções que servem lá, o aviso do que ficou de fora e vazio sem manual (DEC-677) |
+| `426_codigo_da_clinica_com_prova.sql` | O cadastro novo e o de quem já era contato com a prova dão certeza; sem a prova, o atendimento segue e nada passa a outro número; o código de antes continua valendo (DEC-689; trava 162) |
 | `leitura_01.sql` | O `ml_leitura` só roda as duas leituras: nenhuma tabela, nenhuma outra função; a "Ler estado" sem texto, bloqueio, telefone inteiro nem código nenhum; cada mensagem marcada (DEC-066, travas 9 e 23) |
 | `leitura_02_crm.sql` | O `ml_leitura` lê o CRM pela `ler_crm` e não roda o comando 60 nem as funções de dentro (DEC-185, trava 54) |
 | `leitura_04_segurar.sql` | O `ml_leitura` roda a `segurar_conversa` e continua sem gravar em tabela e sem rodar outro comando (DEC-323, trava 104) |
