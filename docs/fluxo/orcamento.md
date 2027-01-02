@@ -221,27 +221,28 @@ flowchart TD
   CF -->|"sim"| CFE["Uma resposta fixa curta confirmando, na hora; depois, silêncio"]
   CF -->|"não"| CFN["Sem confirmação; o bloqueio já vale"]
   O -->|"não"| D{"É um contato de missão ativa?"}
-  D -->|"não"| FORA["Não responde; registra que houve mensagem e o Jean fica sabendo"]
+  D -->|"não"| FORA["Quem já conversou numa missão: a seção 6. Os outros: a secretária, se estiver ligada; senão, não responde, e o Jean fica sabendo uma vez por dia"]
   D -->|"sim"| TT{"Chegou ao teto de respostas a ele: 20 na última hora ou 60 no dia?"}
   TT -->|"sim"| TTA["Guarda a mensagem e não responde; aviso ao Jean, uma vez por dia por contato"]
   TT -->|"não"| H{"Perguntou se é pessoa ou robô?"}
-  H -->|"sim"| HF["Resposta fixa: é uma assistente virtual, uma IA, que trabalha para o em_nome_de"]
-  HF --> HJ{"O contato quer falar com o Jean?"}
-  HJ -->|"sim"| AV1["Aviso ao Jean: precisa de você, com de quem é e a frase da pessoa (DEC-316)"]
-  HJ -->|"não"| EST
+  H -->|"sim"| HF["Resposta fixa: é uma IA, que trabalha para o em_nome_de"]
+  HF --> SAI
   H -->|"não"| PQ{"Perguntou para quem é, de que empresa ou o CNPJ?"}
   PQ -->|"sim"| PQF["Resposta fixa com o em_nome_de da missão; dados da nota só no fechamento"]
   PQF --> SAI
   PQ -->|"não"| FE{"Quer fechar, mandou proposta final ou pediu pagamento?"}
   FE -->|"sim"| FJ["Resposta fixa: vai confirmar e volta a falar"]
+  FJ --> SAI
   FJ --> AV2["Aviso ao Jean: quer fechar, com de quem é e a frase da pessoa (DEC-316)"]
   FE -->|"não"| EST{"Missão em andamento?"}
-  EST -->|"não"| FORA
-  EST -->|"sim"| SIL{"Chegou outro pedaço do contato no silêncio de 40 a 63 segundos?"}
+  EST -->|"não, pausada"| GP["Fica guardada, e ela responde quando a missão voltar"]
+  EST -->|"sim"| SIL{"Chegou outro pedaço do contato no silêncio de 8 a 12 segundos (15 a 20 com áudio, 40 depois de uma foto)?"}
   SIL -->|"sim"| SILN["Esta para; a do pedaço mais novo responde, lendo todos (ou a da foto que veio logo antes, com a imagem)"]
   SIL -->|"não"| TIR["A resposta dela que ainda não saiu sai da fila"]
   TIR --> IA["IA das conversas, sem ferramentas: lê o manual, o briefing e só esta conversa"]
   IA --> EXT[("Extrai os campos: preço, prazo, condições, estado")]
+  IA --> HJ{"Só o Jean resolve, ou a pessoa quer falar com ele?"}
+  HJ -->|"sim"| AV1["Aviso ao Jean: precisa de você, com de quem é e a frase da pessoa (DEC-316)"]
   IA --> REP["Sai a pergunta que ela já fez nos últimos 15 minutos"]
   REP --> SAI["A resposta vai para a fila da seção 3, com o tempo de pessoa"]
   AV1 --> G[("Grava o estado do contato")]
@@ -337,7 +338,7 @@ O que a construção decidiu nesta seção (DEC-083):
   (ela não escreve a quem não está numa missão).
 - O opt-out num grupo não é confirmado no grupo: o bloqueio vale e ela para de escrever no grupo.
 - Duas mensagens seguidas do contato: ela espera a pessoa terminar, de 8 a 12 segundos sem mensagem nova (de 15 a
-  20 se veio áudio no último minuto, DEC-344), e a IA responde só à mais nova, lendo todas (DEC-122, DEC-173). A resposta dela
+  20 se veio áudio no último minuto, DEC-344; 40 depois de uma foto, para a pergunta sobre ela chegar a tempo, DEC-672), e a IA responde só à mais nova, lendo todas (DEC-122, DEC-173). A resposta dela
   que ainda não saiu dá lugar à nova, escrita com a conversa inteira; a pergunta parecida com uma que ela fez nos
   últimos 15 minutos sai da resposta; e a resposta espera um tempo de pessoa, variado (quase sempre logo, às vezes 1
   ou 2 minutos, às vezes alguns), com as partes uma depois da outra, nunca no mesmo segundo. A foto que veio até 6 segundos antes de um texto responde pelos dois, com a imagem (DEC-122). Várias fotos
@@ -378,8 +379,9 @@ do parecer. Quem não vende o que foi pedido (ou cujo número não é de vendas)
 ```mermaid
 flowchart LR
   EV["Evento: quer fechar, precisa do Jean, mensagem retida, número caiu, IA mudou, teto de respostas, parecer pronto, outro"] --> SI{"É alarme do sistema: número caiu, IA mudou, falha?"}
-  SI -->|"sim, uma vez e na volta (DEC-536)"| EM
-  SI -->|"sim, com o número no ar"| WA
+  SI -->|"o número, o n8n ou o banco fora, ou a cópia do banco atrasada"| EM
+  SI -->|"alguém pode ter ficado para trás, ou a IA parou"| N
+  SI -->|"só técnico"| RG[("Só o registro técnico (DEC-626)")]
   SI -->|"não"| TR{"É aviso de trava: mensagem retida ou teto de respostas?"}
   TR -->|"sim"| N{"Número dela no ar?"}
   TR -->|"não"| PR{"O Jean disse como quer ser avisado?"}

@@ -18,8 +18,7 @@ só pela API dela, com uma chave por negócio.
 - **Por conta própria:** ela conversa como uma pessoa que pede um orçamento sem dizer para quem é, e só fala do Jean
   quando ele mandar (DEC-018). Se alguém perguntar para quem é, ela diz o contexto verdadeiro que o Jean confirmou no
   briefing (o Jean, a AVX, o RXSync ou o negócio da missão) e nunca inventa empresa, CNPJ nem pessoa (DEC-032).
-- **Não nega ser IA:** se perguntarem a sério se é pessoa ou robô, diz com clareza que é uma assistente virtual, uma
-  IA, que trabalha para quem a missão definiu (DEC-007, DEC-033).
+- **Não nega ser IA:** se perguntarem a sério se é pessoa ou robô, diz com clareza que é uma IA, que trabalha para quem a missão definiu (DEC-007, DEC-033).
 - **Decide como uma pessoa** onde o Jean não disse nada: quando lembrar, quando avisar, abrir uma foto ou um áudio
   (DEC-023, DEC-029).
 - **Fechar, o valor final e o pagamento são sempre do Jean** (DEC-002).
@@ -79,7 +78,7 @@ flowchart LR
 | Parte | Onde | O que faz |
 | --- | --- | --- |
 | As instruções, o briefing, a pesquisa funda, o parecer lido pelo Jean | O projeto "Orquestrador" no Claude (DEC-644) | Conversa com o Jean; lê o estado e, quando precisa, as conversas pelo workflow de leitura do n8n dela, e manda os comandos pelo mesmo conector, com login e cada comando pedindo aprovação no app (DEC-066, DEC-628); os outros conectores de lá não entram no trabalho dela |
-| As conversas 24 h e os avisos na hora | n8n dela, no Dokploy | Manda e recebe as mensagens, aplica as travas e chama a IA das conversas (a API do Claude, pelos créditos do plano Max do Jean, sem ferramentas; a OpenAI só para o áudio; DEC-055, DEC-056 e DEC-687); reconhece o número do Jean e recebe as ordens dele (DEC-061) |
+| As conversas 24 h e os avisos na hora | n8n dela, no Dokploy | Manda e recebe as mensagens, aplica as travas e chama a IA das conversas (a API do Claude, com o saldo da conta do Claude do Jean, sem ferramentas; a OpenAI só para o áudio; DEC-055, DEC-056 e DEC-687); reconhece o número do Jean e recebe as ordens dele (DEC-061) |
 | O estado (missões, contatos, conversas, pareceres, a cópia dos manuais, os avisos) | O banco `ml`, no Postgres do projeto `maria` do Dokploy, separado do banco do n8n, sem porta pública (DEC-064) | Faz qualquer conversa nova no Projeto saber onde as coisas pararam (DEC-008); a cópia é o backup da VPS da Hostinger (DEC-067) e, na casa nova, também a do contêiner `maria-copia` (DEC-624) |
 | O WhatsApp dela | Evolution própria, no projeto `maria` do Dokploy (DEC-034) | Um número virtual da BR DID, só dela, num celular antigo do Jean (DEC-076, DEC-077), conectado só no fim, com o token só da instância dela (DEC-011, DEC-073, DEC-074) |
 | O resumo, quando houver | Relógio do n8n (o workflow 31), pelo WhatsApp ou pelo e-mail; uma tarefa agendada do Claude, só com as leituras, mostraria no app (DEC-066, DEC-628) | Manda o resumo na hora escolhida |

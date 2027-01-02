@@ -58,18 +58,15 @@ flowchart TD
   O -->|"sim"| OP["A conversa continua no contato da missão, com o manual dela: conduz como na missão (na prospecção, desde o primeiro contato, DEC-228)"]
   O -->|"não"| D{"Conversou com ela numa missão nos últimos 6 meses?"}
   D -->|"sim"| DEP["Depois da missão (DEC-178): uma resposta curta; o novo vai ao Jean"]
-  D -->|"não"| SEC["A secretária: o contato dela é ligado à MESMA pessoa"]
+  D -->|"não"| SEC["A secretária, se estiver ligada: o contato dela é ligado à MESMA pessoa; desligada, ela não responde, e o Jean sabe uma vez por dia"]
 ```
 
 - **O caso que já aconteceu.** Uma madeireira da missão da madeira (a missão 4) voltou a escrever depois do fim e virou
   um contato novo da secretária, com o mesmo número. Nos 6 meses depois da missão, a DEC-178 já a manda para a resposta
   curta. Depois deles, a secretária atende, mas o contato dela é ligado à mesma pessoa, nunca a uma pessoa nova. A
   leitura do CRM mostra as duas conversas juntas, na pessoa.
-- **A prospecção nova** (a busca e a criação da missão) deixa de fora, além do que já deixava (DEC-181, DEC-188):
-  - quem conversou com ela numa prospecção do mesmo negócio, ou chegou por indicação a esse negócio, nos últimos 6
-    meses (mesmo quem só recebeu a abertura e nunca respondeu);
-  - quem é da mesma empresa de alguém nessa situação;
-  - a segunda pessoa da mesma empresa na mesma prospecção.
+- **A prospecção nova** (a busca e a criação da missão) deixa de fora, além do que já deixava, a segunda pessoa da mesma empresa na
+  mesma prospecção (DEC-188). Quem já conversou com ela no mesmo negócio nos últimos 6 meses pode entrar de novo (DEC-342).
   O Projeto diz ao Jean quantos ficaram de fora e por quê, como hoje.
 - **O orçamento não deixa ninguém de fora pelo CRM:** pedir preço de novo a um fornecedor é o uso normal (DEC-191).
 
@@ -114,6 +111,7 @@ flowchart LR
   PR --> AN
   AN --> I
   X --> L
+  X -->|"pediu para ser chamado num dia"| AN
 ```
 
 | Etapa | Entra quando | Quem move |
@@ -191,7 +189,8 @@ flowchart TD
 - **Ela nunca volta antes do dia que a pessoa deu**, em conversa, com interesse, lead ou com a proposta enviada. O dia só adia:
   se ele cai antes do retorno de sempre, vale o de sempre. Vale mais que o recesso da clínica (DEC-589).
 - **O dia que a Maria disse é só um piso:** adia o retorno que já viria. Não cria retorno, não vira a volta combinada.
-- **A contagem é a de sempre:** até 3 na venda da RXSync, e o fim (DEC-603), mesmo que cada retorno diga um dia novo.
+- **A contagem é a de sempre:** até 3 na venda da RXSync, e o fim (DEC-603), mesmo que cada retorno diga um dia novo. Contam também o recado do Jean e o texto aprovado que
+  saíram sem resposta (DEC-668). Quem recebeu o link do teste ou criou a conta recebe no 1º, 3º e 7º dia da última resposta, ou do dia combinado com a clínica, e nada depois.
 - **Quem já está em teste ou é cliente** não recebe retorno de venda, mesmo com a volta marcada.
 - **Sábado, domingo e feriado** (nacional e a Sexta-feira Santa): vale o dia útil seguinte, como na data do Jean.
 - **O que ainda muda a data:** a pessoa dar outro dia, ou o Jean marcar um (DEC-569). Com a data do Jean marcada, nenhum dos dois dias a troca.
@@ -208,11 +207,12 @@ flowchart TD
   D -->|"não"| E["A IA escreve o retorno, curto, no assunto; sai pela fila, na janela da missão de origem e no horário da empresa"]
   E --> R{"A pessoa respondeu?"}
   R -->|"sim"| C["Os retornos zeram; a conversa segue"]
-  R -->|"não, depois do primeiro"| V
-  R -->|"não, depois do segundo"| F{"3 dias úteis depois: antes do lead?"}
+  R -->|"não"| U{"Ainda cabe outro? Um só; na venda da RXSync, até 3, contando tudo o que ela escreveu sem resposta, até o 7º dia quando há um dia combinado (DEC-364, DEC-603, DEC-668)"}
+  U -->|"sim"| V
+  U -->|"não"| F{"3 dias úteis depois: antes do lead?"}
   F -->|"sim"| P["Perdido, sem resposta"]
   F -->|"não, na venda da RXSync"| P
-  F -->|"não, nas outras"| J["Aviso ao Jean: o fim dos retornos de um lead; o acompanhamento fecha"]
+  F -->|"não, nas outras"| J["O acompanhamento fecha e a etapa fica, sem aviso ao Jean (DEC-626)"]
 ```
 
 - **A cadência** (DEC-182), a quem respondeu e sumiu:
@@ -241,7 +241,7 @@ flowchart TD
   | Já conversou com ela, e a resposta automática da empresa chega no meio de um retorno, de um recado ou da iniciativa dela (DEC-612) | a mesma | o resto do que ela mandou sai, a IA fica calada, e o próximo retorno segue marcado, sem a conta voltar a zero | o de quem recebe o retorno e não responde |
   | Apagou a conta no teste da RXSync e não voltou | a de antes | nenhum (DEC-608) | 30 dias depois da parada, ou da última conversa, se foi depois: perdido, sem resposta, sem mensagem (DEC-609) |
   | Lead da RXSync que recebeu o link do teste ou não conectou o WhatsApp, com o `rxsync.retornos_fixos` ligado | interessado em diante | os textos aprovados de 1, 3 e 7 dias, no lugar do retorno (DEC-533) | depois do 7º dia, como na linha de baixo, sem mais mensagem |
-  | Venda da RXSync, quem já respondeu e parou (DEC-603) | conversando em diante, antes da reunião | até 3: por volta de 2, 6 e 14 dias depois da última conversa, em dia útil, um assunto em cada, nunca o mesmo com outras palavras (DEC-604); o 2º, em até três frases curtas, e o 3º, em até duas, que avisa que não vai insistir | 3 dias úteis depois do 3º: ela fecha, perdido, sem resposta |
+  | Venda da RXSync, quem já respondeu e parou, sem o link nem a conta (DEC-603; com eles, 1º, 3º e 7º dia, DEC-668) | conversando em diante, antes da reunião | até 3: por volta de 2, 6 e 14 dias depois da última conversa, em dia útil, um assunto em cada, nunca o mesmo com outras palavras (DEC-604); o 2º, em até três frases curtas, e o 3º, em até duas, que avisa que não vai insistir | 3 dias úteis depois do 3º: ela fecha, perdido, sem resposta |
   | Interessado ou lead, nas outras vendas | interessado em diante | o mesmo 1 | antes do lead, perdido; do lead em diante, na RXSync também é ela que fecha, sem aviso (DEC-602); na AVX, continua aberta, sem aviso (DEC-626) |
   | Disse não, disse que está satisfeito com o que já usa, ou não atende | perdido, também o lead e a proposta da RXSync, com o "não" claro, menos quem já está em teste ou é cliente (DEC-607); o que só a IA leu não fecha, e o Jean é avisado uma vez; nas outras vendas, o lead continua lead (DEC-104) | nenhum, em nenhum caminho (DEC-524) | na hora |
   | Número errado | sai do CRM | nenhum: vale como a saída (DEC-515) | na hora |
@@ -418,7 +418,7 @@ flowchart TD
   sexta"; "pode fechar a promessa", todas; a etapa que ele dá: a
   proposta enviada fecha as de mandar, a reunião fecha a de responder, o ganho e o perdido fecham todas. Quem pede para sair
   fecha; quem é esquecido leva a pendência junto.
-- **O e-mail:** no WhatsApp ela não manda; diz que a equipe manda. O aviso leva o endereço que a pessoa passou e um texto
+- **O e-mail:** ninguém manda a cliente nem a lead, e ela não promete (DEC-673). Se a promessa escapar, o aviso leva o endereço que a pessoa passou e um texto
   pronto, que só sai pelo Projeto, com o "pode" do Jean (DEC-520). O endereço fica só na pendência aberta e no aviso.
 - **As mensagens do Jean:** nenhuma nova; para fechar o que ele resolveu por fora, uma, a que ele já manda ao CRM.
 - **O que lê e grava:** lê `mensagens`, `contatos`, `lotes` e `escaladas`; grava `ml.promessas`. Aparece na "Ler estado":

@@ -129,7 +129,7 @@ flowchart TD
     P --> V{"A primeira mensagem (a A e a B) cita o Jean ou o Google?"}
     V -->|sim| R["Recusa: abertura_cita_o_jean ou abertura_cita_google; o Projeto reescreve"]
     V -->|não| S["O servidor grava a origem 'o Jean passou' (a data e o detalhe dele) e a base legal da indicação do Jean"]
-    S --> T["As travas de sempre: o bloqueado, a lista do 'não responde', a missão aberta, o 'sem interesse' de 6 meses, o CRM de 6 meses, a mesma empresa"]
+    S --> T["As travas de sempre: o bloqueado, a lista do 'não responde', a missão aberta, o 'sem interesse' de 6 meses, a mesma empresa"]
     T --> F["A primeira mensagem sai na janela e no ritmo, como na prospecção"]
     F --> C{"Perguntaram de onde veio o número?"}
     C -->|sim| I["'Chegou por indicação', sem dizer de quem; nunca 'do Google'"]
@@ -162,8 +162,7 @@ as datas. Disso nasce o **roteiro do nicho**:
 - **quando chamar o Jean**: o que, naquele nicho, conta como lead;
 - **o resumo da pesquisa**, com as fontes, e **o motivo** da versão.
 
-Ela não se anuncia como IA na abertura, e nunca nega ser IA: a quem perguntar, a resposta fixa diz que é uma
-assistente virtual, uma IA, que fala em nome do negócio (DEC-033, DEC-104).
+Ela não se anuncia como IA na abertura, e nunca nega ser IA: a quem perguntar, a resposta fixa diz que é uma IA, que fala em nome do negócio (DEC-033, DEC-104).
 
 ## 5. O ritmo (trava 30, DEC-101)
 
@@ -222,7 +221,7 @@ flowchart TD
   separa. Quem ficou com a abertura cortada antes da DEC-234 recebe a pergunta na primeira resposta dela, uma vez.
 - **A primeira mensagem não cita a IA** (DEC-347, que tirou o aviso de IA da DEC-273, DEC-306 e DEC-314): ela sai como
   a abertura aprovada, com um nome só, a Maria, e a marca no feminino (a RXSync, a AVX). A quem perguntar a sério,
-  ela diz que é uma assistente virtual, uma IA (DEC-033). O "Maria Luísa" é o nome interno e nunca sai numa abertura
+  ela diz que é uma IA (DEC-033). O "Maria Luísa" é o nome interno e nunca sai numa abertura
   (DEC-484, trava 144): o roteiro que entra com ele já é guardado só com "Maria", sem mudar o resto do texto.
 - **O que não sai na janela** fica na fila e sai no começo da próxima janela. Se a missão acaba com alguém sem a
   primeira mensagem (o Jean encerrou, ou o ritmo parou pela data ou pelos leads), o Jean fica sabendo: no encerrar, na
@@ -291,7 +290,7 @@ flowchart TD
 - **A condução** (DEC-104, DEC-128): ela segue o manual de vendas e o do negócio, que a IA lê junto com o de
   prospecção: ouve antes de propor, com no máximo 2 ou 3 perguntas na conversa toda, cada uma nascida do que a pessoa
   disse (DEC-270); o link e o preço só quando a pessoa pergunta ou topa o próximo passo, o preço só o oficial da tabela, e termina num próximo passo com dia e hora, oferecendo dois dos horários que o Jean
-  deixou no briefing, só depois de um sinal de interesse e nunca a quem só pediu o link (DEC-157). Quem confirma a reunião é ele, com a ficha de passagem (DEC-137, trava 32). Na AVX, quem pede para receber por e-mail vira lead, e o e-mail vai na ficha, no próximo passo; ela não manda e-mail, quem manda é a equipe, e isso vira pendência ([crm.md](crm.md), seção 5.1; DEC-527) (DEC-158). A conferência de
+  deixou no briefing, só depois de um sinal de interesse e nunca a quem só pediu o link (DEC-157). Quem confirma a reunião é ele, com a ficha de passagem (DEC-137, trava 32). O que a pessoa diz depois do horário (uma condição, quem vai, uma dúvida) entra na mesma ficha e vai ao Jean, até 2 avisos por ficha (DEC-670). Na AVX, quem pede para receber por e-mail vira lead, e o e-mail vai na ficha, no próximo passo; ela não manda e-mail, quem manda é a equipe, e isso vira pendência ([crm.md](crm.md), seção 5.1; DEC-527) (DEC-158). A conferência de
   venda retém o preço fora da tabela, o desconto e o valor da AVX (trava 42). A IA nunca rebaixa um lead.
 - **O aviso do lead** vai ao Jean pelo nome da missão (DEC-106) e diz de quem é: a marca, o nome do contato marcado como
   texto de terceiro, o final do número e a última frase da pessoa, com o artigo só pelo primeiro nome claramente de um gênero ("a Larissa", "o Carlos"; o nome dos
@@ -511,7 +510,7 @@ flowchart TD
 - **As perguntas simples** (palavras fixas, a mensagem inteira; na dúvida, nada): qual site, quem é, de onde veio o número, o que
   é, quanto custa e se o teste é grátis. As respostas são os fatos que a marca publicou (`ml.fatos_da_marca`, DEC-631); de onde veio o
   número, pela origem que o banco tem. Sem o fato publicado, a resposta pronta não sai, e a pergunta vai ao Jean (a seção 6.1).
-- **A verdade nunca é trocada** (DEC-033): "sou uma assistente virtual, uma IA" o servidor não reescreve; sem a pergunta, pede outra
+- **A verdade nunca é trocada** (DEC-033): "sou uma IA" o servidor não reescreve; sem a pergunta, pede outra
   versão e, se ela insistir, sai.
 - **O comando 10** passa pela mesma conferência: a apresentação simples sai consertada, e o resultado diz.
 - **Mensagens do Jean:** nenhuma.
