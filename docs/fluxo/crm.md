@@ -466,7 +466,7 @@ flowchart TD
   para o Jean conferir. **Grava:** `ml.precos_aprovados`, a linha do tempo e o registro do comando (quem e quando). **Mensagens do Jean:** 2
   (o pedido e o sim).
 - **A mesma clínica** (a `ml.contatos_da_clinica`, do `sql/316`): com a certeza "sim", os outros números herdam o preço, também os que
-  chegarem depois. Na dúvida, não herdam: o Projeto mostra quais são e grava para cada número que o Jean confirmar.
+  chegarem depois. Na dúvida (também o cadastro do site ainda sem a prova, DEC-689), não herdam: o Projeto mostra quais são e grava para cada número que o Jean confirmar.
 - **Corrigir** é gravar de novo o mesmo plano; para trocar o plano, o Jean diz qual preço sai, e nunca ficam dois valendo sem a palavra dele; **retirar** deixa a linha guardada, com a data. O de um recado sai pelo número dele.
 - **A conferência** (trava 42) aceita o combinado e barra outro valor, e também a tabela do mesmo plano quando o combinado não está ao lado.
 
