@@ -5,10 +5,11 @@ que está igual ao gerado. Uma linha por decisão e por trava vigente: leia aqui
 (`grep -n '^## DEC-NNN' docs/decisoes.md` ou `grep -n '^| NNN |' docs/travas.md`), nunca o `decisoes.md` inteiro.
 A decisão substituída por inteiro não entra; a que mudou em parte leva a marca, e a mais nova vence.
 
-## Decisões (593)
+## Decisões (594)
 
 | DEC | Título | Onde se aplica |
 | --- | --- | --- |
+| DEC-689 | O cadastro do site só se liga a um contato que já existia com a prova de que é a mesma pessoa | sql/426; trava 162 |
 | DEC-688 | No site da AVX, ela pede o celular, e não mais o e-mail | — |
 | DEC-686 | O recado marcado a quem está numa missão encerrada segue a janela padrão | sql/424; trava 170 |
 | DEC-685 | O recado do Jean alcança quem já conversou com ela numa missão que acabou | sql/423; trava 110, 170 |
@@ -24,7 +25,7 @@ A decisão substituída por inteiro não entra; a que mudou em parte leva a marc
 | DEC-664 | O preço escrito de outro jeito passa pela mesma conferência | sql/403; trava 42, 64, 80; workflow 24, 30 |
 | DEC-663 | O áudio só vai à transcrição dentro do limite | sql/402; trava 62; workflow 20 |
 | DEC-662 | O aviso ao Jean não leva link de fora, e a ficha da AVX tem limite por dia | trava 76, 108; workflow 30, 95 |
-| DEC-661 | O que se digita no site não muda o contato de outra pessoa: quem junta é o Jean | sql/401; trava 133, 147, 162; workflow 21, 30 |
+| DEC-661 | O que se digita no site não muda o contato de outra pessoa: quem junta é o Jean (mudou em parte: DEC-689) | sql/401; trava 133, 147, 162; workflow 21, 30 |
 | DEC-656 | A cópia do n8n vai para o ramo `copia-n8n`, e nada mais entra direto na `main` | — |
 | DEC-655 | As repetições da agenda que outros programas escrevem ocupam o dia certo | trava 56 |
 | DEC-654 | A vez de quem chegou pelo site não se perde com a IA fora do ar | sql/393; trava 75, 104 |
@@ -105,7 +106,7 @@ A decisão substituída por inteiro não entra; a que mudou em parte leva a marc
 | DEC-573 | O preço de tabela é só o que a RXSync publicou pela API | sql/318; trava 42 |
 | DEC-572 | A API dela tem um contrato, e a CI barra o que é dos negócios escrito aqui | — |
 | DEC-571 | O 85 não cria de novo a Issue que já existe, e o dia sem nada a mandar conta como sucesso (mudou em parte: DEC-615) | sql/317; trava 86, 125; workflow 85 |
-| DEC-570 | Uma função só diz se dois contatos são da mesma clínica (mudou em parte: DEC-661) | sql/316; trava 162 |
+| DEC-570 | Uma função só diz se dois contatos são da mesma clínica (mudou em parte: DEC-661, DEC-689) | sql/316; trava 162 |
 | DEC-569 | O Jean escolhe a data do próximo retorno | sql/315; trava 52, 53; workflow 60, 17 |
 | DEC-568 | O recado do Jean pode ter dia e hora marcados, com um "pode" só ao texto e ao horário (mudou em parte: DEC-685) | sql/314; trava 170; workflow 10, 17, 22, 30 |
 | DEC-567 | O preço que o Jean combinou fora do WhatsApp fica gravado sem mandar mensagem | sql/313; trava 42, 53; workflow 60, 21 |
